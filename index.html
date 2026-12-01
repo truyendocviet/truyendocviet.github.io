@@ -160,7 +160,7 @@
 
         <main class="card">
             <span class="eyebrow">Tên miền đang hoạt động</span>
-            <h1>Website Truyện Đọc Việt hiện chạy tại</h1>
+            <h1 id="heading">Website Truyện Đọc Việt hiện chạy tại</h1>
             <div class="domain" id="domainText">truyendocviet4.website</div>
             <p class="lead">Lưu lại trang này: khi tên miền đổi, nơi đây luôn ghi tên miền mới nhất.</p>
 
@@ -187,11 +187,25 @@
     <!--
       Trang báo tên miền WEB đang dùng. Tên miền lấy từ /app.json (cùng kho, có chữ ký — dành cho app); app.json xếp tên miền APP đứng
       đầu (§894: truyendocviet.app) ⇒ bỏ các tên trong APP_ONLY, lấy tên WEB đầu tiên còn lại. Chữ trong HTML là bản dự phòng khi không
-      chạy JavaScript. Không tự chuyển hướng (§893).
+      chạy JavaScript. Không tự chuyển hướng (§893). ?p=<đường dẫn> ⇒ nút mở đúng trang đó (§895).
     -->
     <script>
         (function () {
             var APP_ONLY = ['truyendocviet.app'];
+            // [§895] ?p=<đường dẫn trên site> (link chương / game trong mô tả YouTube) ⇒ nút chính mở đúng đường dẫn đó trên tên miền đang dùng.
+            var p = '';
+            try { p = new URLSearchParams(window.location.search).get('p') || ''; } catch (e) { p = ''; }
+            if (!(p.length > 1 && p.length <= 300 && p.charAt(0) === '/' && p.charAt(1) !== '/' && p.indexOf('\\') === -1)) p = '';
+            if (p) {
+                document.getElementById('goBtn').textContent = 'Mở trang trên Truyện Đọc Việt';
+                document.getElementById('heading').textContent = 'Bấm nút để mở trang trên website Truyện Đọc Việt';
+            }
+            function apply(d) {
+                document.getElementById('domainText').textContent = d;
+                document.getElementById('goBtn').href = 'https://' + d + (p || '/');
+                document.getElementById('apkBtn').href = 'https://' + d + '/tai-app.html';
+            }
+            if (p) apply('truyendocviet4.website');
             fetch('/app.json', { cache: 'no-store' })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .then(function (j) {
@@ -199,9 +213,7 @@
                     for (var i = 0; i < list.length; i++) {
                         var d = typeof list[i] === 'string' ? list[i].toLowerCase() : '';
                         if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) || APP_ONLY.indexOf(d) !== -1) continue;
-                        document.getElementById('domainText').textContent = d;
-                        document.getElementById('goBtn').href = 'https://' + d + '/';
-                        document.getElementById('apkBtn').href = 'https://' + d + '/tai-app.html';
+                        apply(d);
                         return;
                     }
                 })

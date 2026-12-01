@@ -1,251 +1,29 @@
 <!doctype html>
 <html lang="vi">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#0b1120">
     <title>Truyện Đọc Việt – nghe truyện audio và đọc truyện chữ tiếng Việt</title>
-    <meta name="description"
-        content="Truyện Đọc Việt – website nghe truyện audio và đọc truyện chữ tiếng Việt. Trang này giới thiệu truyện và dẫn tới trang đọc trên website chính thức của kênh.">
+    <meta name="description" content="Truyện Đọc Việt – website nghe truyện audio và đọc truyện chữ tiếng Việt. Trang này giới thiệu truyện và dẫn tới trang đọc trên website chính thức của kênh.">
+    
+    
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Truyện Đọc Việt" />
     <meta property="og:title" content="Truyện Đọc Việt – nghe truyện audio và đọc truyện chữ" />
-    <meta property="og:description"
-        content="Website nghe truyện audio và đọc truyện chữ tiếng Việt: Tiên Hiệp, Kiếm Hiệp, Ngôn Tình, Xuyên Không, Hệ Thống, Kinh Dị." />
+    <meta property="og:description" content="Truyện Đọc Việt – website nghe truyện audio và đọc truyện chữ tiếng Việt. Trang này giới thiệu truyện và dẫn tới trang đọc trên website chính thức của kênh." />
     <meta property="og:image" content="https://truyendocviet.github.io/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    
     <meta property="og:locale" content="vi_VN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://truyendocviet.github.io/og-image.jpg" />
-    <style>
-        :root {
-            --bg: #0b1120;
-            --panel: #121a2e;
-            --panel-2: #182238;
-            --line: rgba(148, 163, 184, .16);
-            --text: #e8edf6;
-            --muted: #9aa8bf;
-            --soft: #c7d2e3;
-            --accent: #4f8cff;
-            --accent-2: #7c6cff;
-            --gold: #f5c76b;
-        }
-
-        * { box-sizing: border-box; }
-
-        html, body { margin: 0; }
-
-        body {
-            min-height: 100vh;
-            background:
-                radial-gradient(900px 500px at 15% -10%, rgba(79, 140, 255, .22), transparent 60%),
-                radial-gradient(800px 500px at 100% 0%, rgba(124, 108, 255, .18), transparent 60%),
-                var(--bg);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            font-size: 17px;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .wrap {
-            width: 100%;
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 28px 16px 48px;
-        }
-
-        /* Thương hiệu */
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 22px;
-        }
-
-        .logo {
-            width: 52px;
-            height: 52px;
-            flex: 0 0 52px;
-            border-radius: 14px;
-            display: grid;
-            place-items: center;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            box-shadow: 0 10px 30px rgba(79, 140, 255, .35);
-        }
-
-        .brand-name { font-size: 24px; font-weight: 800; letter-spacing: .2px; line-height: 1.2; }
-        .brand-sub { font-size: 15px; color: var(--muted); }
-
-        /* Thẻ chính */
-        .card {
-            background: linear-gradient(180deg, var(--panel-2), var(--panel));
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            padding: 28px;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
-        }
-
-        .book { display: flex; gap: 28px; align-items: flex-start; }
-
-        .cover-box {
-            flex: 0 0 210px;
-            width: 210px;
-            aspect-ratio: 2 / 3;
-            border-radius: 16px;
-            overflow: hidden;
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            border: 1px solid var(--line);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
-        }
-
-        .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-        .book-main { min-width: 0; flex: 1; }
-
-        .eyebrow {
-            display: inline-block;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 8px;
-        }
-
-        h1 {
-            font-size: clamp(26px, 4.2vw, 36px);
-            line-height: 1.25;
-            font-weight: 800;
-            margin: 0 0 14px;
-            word-wrap: break-word;
-        }
-
-        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; padding: 0; list-style: none; }
-
-        .chip {
-            font-size: 15px;
-            color: var(--soft);
-            background: rgba(148, 163, 184, .10);
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            padding: 6px 14px;
-        }
-
-        .chip b { color: var(--text); font-weight: 700; }
-
-        .desc {
-            font-size: 17px;
-            line-height: 1.8;
-            color: var(--soft);
-            margin: 22px 0 0;
-        }
-
-        .lead { font-size: 18px; line-height: 1.75; color: var(--soft); margin: 0; }
-
-        .status { font-size: 16px; color: var(--muted); margin: 18px 0 0; }
-
-        /* Nút */
-        .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
-
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            min-height: 58px;
-            padding: 14px 20px;
-            border-radius: 16px;
-            font-size: 18px;
-            font-weight: 700;
-            text-decoration: none;
-            text-align: center;
-            line-height: 1.3;
-            transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
-        }
-
-        .btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
-
-        .btn-main {
-            color: #fff;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            box-shadow: 0 12px 30px rgba(79, 140, 255, .35);
-        }
-
-        .btn-main:hover { transform: translateY(-1px); box-shadow: 0 16px 36px rgba(79, 140, 255, .45); }
-
-        .btn-sub {
-            color: var(--text);
-            background: rgba(148, 163, 184, .08);
-            border: 1px solid var(--line);
-        }
-
-        .btn-sub:hover { background: rgba(148, 163, 184, .14); }
-
-        .actions.one { grid-template-columns: 1fr; }
-
-        .note {
-            margin: 22px 0 0;
-            padding-top: 18px;
-            border-top: 1px solid var(--line);
-            font-size: 15px;
-            color: var(--muted);
-        }
-
-        .note b { color: var(--soft); }
-
-        .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
-
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--soft);
-            text-decoration: none;
-            border: 1px solid var(--line);
-            background: rgba(148, 163, 184, .06);
-        }
-
-        .pill:hover { color: var(--text); background: rgba(148, 163, 184, .12); }
-
-        .hidden { display: none !important; }
-
-        /* Khung chờ */
-        .sk { background: linear-gradient(90deg, rgba(148,163,184,.10), rgba(148,163,184,.20), rgba(148,163,184,.10)); background-size: 200% 100%; animation: sk 1.2s linear infinite; border-radius: 10px; }
-        .sk-title { height: 34px; width: 80%; margin-bottom: 14px; }
-        .sk-line { height: 16px; width: 60%; margin-bottom: 10px; }
-        @keyframes sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-        @media (prefers-reduced-motion: reduce) { .sk { animation: none; } .btn { transition: none; } }
-
-        @media (max-width: 640px) {
-            body { font-size: 16px; }
-            .wrap { padding: 20px 14px 40px; }
-            .card { padding: 20px; border-radius: 20px; }
-            .book { flex-direction: column; align-items: center; text-align: center; gap: 20px; }
-            .cover-box { flex-basis: auto; width: 180px; }
-            .chips { justify-content: center; }
-            .actions { grid-template-columns: 1fr; }
-            .desc { text-align: left; }
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/link.css">
 </head>
-
 <body>
     <div class="wrap">
         <header class="brand">
-            <div class="logo" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H11v18H4.5A2.5 2.5 0 0 0 2 22.5z" />
-                    <path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H13v18h6.5a2.5 2.5 0 0 1 2.5 2.5z" />
-                </svg>
-            </div>
+            <div class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H11v18H4.5A2.5 2.5 0 0 0 2 22.5z" /><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H13v18h6.5a2.5 2.5 0 0 1 2.5 2.5z" /></svg></div>
             <div>
                 <div class="brand-name">Truyện Đọc Việt</div>
                 <div class="brand-sub">Nghe truyện audio · Đọc truyện chữ tiếng Việt</div>
@@ -253,14 +31,13 @@
         </header>
 
         <main class="card">
-            <!-- Khối truyện (đường /link/<truyện>.html) -->
             <section id="bookBox" class="hidden" aria-live="polite">
                 <div class="book">
                     <div class="cover-box" id="coverBox">
-                        <img id="bookCover" class="hidden" alt="" referrerpolicy="no-referrer">
+                        <img id="bookCover" class="hidden" referrerpolicy="no-referrer">
                     </div>
                     <div class="book-main">
-                        <span class="eyebrow">Truyện chữ &amp; audio</span>
+                        <span class="eyebrow" id="eyebrow">Truyện chữ &amp; audio</span>
                         <h1 id="bookTitle"></h1>
                         <ul class="chips">
                             <li id="bookAuthors" class="chip hidden"></li>
@@ -272,7 +49,6 @@
                 <p id="bookDesc" class="desc hidden"></p>
             </section>
 
-            <!-- Khung chờ khi đang tải thông tin truyện -->
             <section id="loadingBox" class="hidden" aria-hidden="true">
                 <div class="book">
                     <div class="cover-box sk"></div>
@@ -284,7 +60,6 @@
                 </div>
             </section>
 
-            <!-- Khối chung: trang chủ / không tìm được truyện / trình duyệt không chạy JavaScript -->
             <section id="siteBox">
                 <span class="eyebrow">Website chính thức của kênh</span>
                 <h1>Nghe truyện audio và đọc truyện chữ tiếng Việt</h1>
@@ -295,7 +70,7 @@
             <p id="statusLine" class="status hidden" role="status"></p>
 
             <div class="actions" id="actions">
-                <a id="readBtn" class="btn btn-main hidden" href="#">Đọc truyện</a>
+                <a id="readBtn" class="btn btn-main hidden" href="#">Đọc truyện ngay</a>
                 <a id="homeBtn" class="btn btn-sub" href="https://truyendocviet4.website/">Mở website Truyện Đọc Việt</a>
             </div>
 
@@ -307,118 +82,10 @@
             <a class="pill" href="https://www.youtube.com/channel/UC9mAyMlw-HZko4x36RU125g" target="_blank" rel="noopener">▶ Kênh YouTube</a>
             <a class="pill" href="https://www.facebook.com/truyendocviet.pro" target="_blank" rel="noopener">Facebook</a>
             <a class="pill" href="https://apps.apple.com/vn/app/id6832843352" target="_blank" rel="noopener">App iPhone</a>
+            <a class="pill" href="https://truyendocviet.github.io/">Tên miền mới nhất</a>
         </nav>
     </div>
-
-    <!--
-      Trang này phục vụ mọi đường không có file trên GitHub Pages, chủ yếu /link/<truyện>.html (link trong mô tả video YouTube).
-      01/12/2026 (§893): BỎ tự chuyển hướng (YouTube gỡ video vì link dẫn tới trang tự chuyển sang tên miền khác) — chỉ hiện thông tin
-      truyện + nút để người xem TỰ bấm. ⛔ ĐỪNG thêm location.replace / location.href= / meta refresh.
-      01/12/2026 (§894): app.json (cùng kho, có chữ ký — dành cho app) xếp tên miền APP đứng đầu (truyendocviet.app). Trang web phải bỏ
-      tên miền chỉ dành cho app (APP_ONLY) và lấy tên miền WEB còn lại theo thứ tự app.json. Đổi tên miền web ⇒ chỉ cần ký lại app.json.
-      Đổi tên miền app ⇒ sửa APP_ONLY ở đây.
-      Không dùng innerHTML với dữ liệu API; không dùng RegExp lookbehind.
-    -->
-    <script>
-        (function () {
-            var APP_ONLY = ['truyendocviet.app'];
-            var FALLBACK = ['truyendocviet4.website', 'truyendocviet1.shop'];
-            var $ = function (id) { return document.getElementById(id); };
-            var show = function (el, on) { if (el) el.classList.toggle('hidden', !on); };
-            var setText = function (id, text) { var el = $(id); if (!el) return; el.textContent = text || ''; show(el, !!text); };
-            var isHttps = function (u) { return typeof u === 'string' && u.indexOf('https://') === 0; };
-
-            function setDomain(domain) {
-                $('homeBtn').href = 'https://' + domain + '/';
-                $('domainText').textContent = domain;
-            }
-
-            function webDomains(list) {
-                var out = [];
-                (Array.isArray(list) ? list : []).forEach(function (d) {
-                    if (typeof d !== 'string') return;
-                    d = d.toLowerCase();
-                    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) return;
-                    if (APP_ONLY.indexOf(d) !== -1 || out.indexOf(d) !== -1) return;
-                    out.push(d);
-                });
-                return out.length ? out : FALLBACK.slice();
-            }
-
-            function getDomains() {
-                return fetch('/app.json', { cache: 'no-store' })
-                    .then(function (r) { return r.ok ? r.json() : null; })
-                    .then(function (j) { return webDomains(j && j.domains); })
-                    .catch(function () { return FALLBACK.slice(); });
-            }
-
-            function fetchInfo(domains, slug, i) {
-                if (i >= domains.length) return Promise.resolve(null);
-                var api = 'https://' + domains[i] + '/api/v1/link?info=1&slug=' + encodeURIComponent(slug);
-                return fetch(api, { mode: 'cors', cache: 'no-store' })
-                    .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
-                    .then(function (data) { return { data: data, domain: domains[i] }; })
-                    .catch(function () { return fetchInfo(domains, slug, i + 1); });
-            }
-
-            var m = window.location.pathname.match(/^\/link\/([^\/?#]+?)(?:\.html)?$/);
-            if (m) { show($('siteBox'), false); show($('loadingBox'), true); }
-
-            getDomains().then(function (domains) {
-                setDomain(domains[0]);
-                if (!m) return;
-
-                var slug = '';
-                try { slug = decodeURIComponent(m[1]); } catch (e) { slug = m[1]; }
-
-                fetchInfo(domains, slug, 0).then(function (res) {
-                    show($('loadingBox'), false);
-                    var data = res && res.data;
-                    if (!data || !data.found || !isHttps(data.url)) {
-                        show($('siteBox'), true);
-                        setText('statusLine', 'Không tìm thấy truyện này. Bạn có thể mở website để tìm truyện.');
-                        $('actions').classList.add('one');
-                        return;
-                    }
-                    setDomain(res.domain);
-                    var read = $('readBtn');
-                    read.href = data.url;
-                    show(read, true);
-
-                    var b = data.book;
-                    if (b && b.title) {
-                        document.title = b.title + ' – Truyện Đọc Việt';
-                        setText('bookTitle', b.title);
-                        setText('bookDesc', b.description || '');
-                        var chip = function (id, label, value) {
-                            var el = $(id); if (!el) return;
-                            el.textContent = '';
-                            if (!value) { show(el, false); return; }
-                            el.appendChild(document.createTextNode(label + ': '));
-                            var strong = document.createElement('b'); strong.textContent = value; el.appendChild(strong);
-                            show(el, true);
-                        };
-                        chip('bookAuthors', 'Tác giả', b.authors && b.authors.length ? b.authors.join(', ') : '');
-                        chip('bookChapters', 'Số chương', b.chapters ? String(b.chapters) : '');
-                        chip('bookStatus', 'Tình trạng', b.status || '');
-                        if (isHttps(b.cover)) {
-                            var img = $('bookCover');
-                            img.onerror = function () { show(img, false); };
-                            img.src = b.cover;
-                            img.alt = 'Ảnh bìa ' + b.title;
-                            show(img, true);
-                        }
-                        show($('bookBox'), true);
-                        read.textContent = 'Đọc truyện ngay';
-                    } else {
-                        // API cũ (chưa trả thông tin truyện): vẫn có nút đọc, không tự chuyển.
-                        show($('siteBox'), true);
-                        read.textContent = 'Đọc truyện này';
-                    }
-                });
-            });
-        })();
-    </script>
+    <!-- Sinh bởi scripts/build-link-pages.mjs (§895). Sửa giao diện: assets/link.css; sửa logic: assets/link.js. ⛔ Không tự chuyển hướng. -->
+    <script src="/assets/link.js" defer></script>
 </body>
-
 </html>
