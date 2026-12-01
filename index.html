@@ -3,97 +3,211 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tên miền hoạt động hiện tại: truyendocviet1.shop</title>
-    <meta property="og:url" content="https://truyendocviet1.shop/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b1120">
+    <title>Truyện Đọc Việt – tên miền đang hoạt động</title>
+    <meta name="description"
+        content="Truyện Đọc Việt – website nghe truyện audio và đọc truyện chữ miễn phí. Trang này luôn ghi tên miền website đang hoạt động.">
+    <meta property="og:url" content="https://truyendocviet.github.io/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Tên miền hoạt động hiện tại: truyendocviet1.shop" />
+    <meta property="og:site_name" content="Truyện Đọc Việt" />
+    <meta property="og:title" content="Truyện Đọc Việt – tên miền đang hoạt động" />
     <meta property="og:description"
         content="Truyện Đọc Việt – website nghe truyện audio và đọc truyện chữ miễn phí. Kho truyện phong phú: Tiên Hiệp, Kiếm Hiệp, Ngôn Tình, Xuyên Không, Hệ Thống, Kinh Dị. Cập nhật nhanh, không giới hạn." />
     <meta property="og:image" content="https://truyendocviet.github.io/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="Tên miền hoạt động hiện tại: truyendocviet1.shop" />
+    <meta property="og:image:alt" content="Truyện Đọc Việt" />
     <meta property="og:locale" content="vi_VN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://truyendocviet.github.io/og-image.jpg" />
-    <meta property="web:datatype" content="home" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
     <style>
-        .error-page {
+        :root {
+            --bg: #0b1120;
+            --panel: #121a2e;
+            --panel-2: #182238;
+            --line: rgba(148, 163, 184, .16);
+            --text: #e8edf6;
+            --muted: #9aa8bf;
+            --soft: #c7d2e3;
+            --accent: #4f8cff;
+            --accent-2: #7c6cff;
+            --gold: #f5c76b;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { margin: 0; }
+
+        body {
             min-height: 100vh;
-            background: linear-gradient(45deg, #0d6efd 0%, #0dcaf0 100%);
+            background:
+                radial-gradient(900px 500px at 15% -10%, rgba(79, 140, 255, .22), transparent 60%),
+                radial-gradient(800px 500px at 100% 0%, rgba(124, 108, 255, .18), transparent 60%),
+                var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .error-container {
-            max-width: 1000px;
+        .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 40px 16px 56px; }
+
+        .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+
+        .logo {
+            width: 56px; height: 56px; flex: 0 0 56px; border-radius: 16px; display: grid; place-items: center;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            box-shadow: 0 10px 30px rgba(79, 140, 255, .35);
         }
 
-        .error-code {
+        .brand-name { font-size: 26px; font-weight: 800; line-height: 1.2; }
+        .brand-sub { font-size: 15px; color: var(--muted); }
+
+        .card {
+            background: linear-gradient(180deg, var(--panel-2), var(--panel));
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+            text-align: center;
+        }
+
+        .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+
+        h1 { font-size: clamp(22px, 3.6vw, 28px); line-height: 1.3; font-weight: 700; margin: 10px 0 18px; color: var(--soft); }
+
+        .domain {
+            display: inline-block;
+            font-size: clamp(30px, 7vw, 52px);
             font-weight: 900;
-            background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0.5));
+            letter-spacing: .2px;
+            line-height: 1.15;
+            word-break: break-all;
+            background: linear-gradient(135deg, #ffffff, #b9cdff 60%, #c9bfff);
             -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: pulse 2s infinite;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
         }
 
-        .error-message {
-            color: rgba(255, 255, 255, 0.9);
+        .lead { font-size: 17px; color: var(--muted); margin: 6px 0 0; }
+
+        .actions { display: grid; gap: 14px; margin-top: 28px; }
+
+        .btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            min-height: 60px; padding: 14px 20px; border-radius: 16px;
+            font-size: 19px; font-weight: 800; text-decoration: none; text-align: center; line-height: 1.3;
+            transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
         }
 
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
+        .btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
 
-            50% {
-                transform: scale(1.05);
-            }
+        .btn-main { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 12px 30px rgba(79, 140, 255, .35); }
+        .btn-main:hover { transform: translateY(-1px); box-shadow: 0 16px 36px rgba(79, 140, 255, .45); }
 
-            100% {
-                transform: scale(1);
-            }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        .btn-sub { color: var(--text); background: rgba(148, 163, 184, .08); border: 1px solid var(--line); font-size: 17px; font-weight: 700; min-height: 54px; }
+        .btn-sub:hover { background: rgba(148, 163, 184, .14); }
+
+        .help {
+            margin-top: 26px; padding: 18px 20px; border-radius: 16px; text-align: left;
+            background: rgba(245, 199, 107, .07); border: 1px solid rgba(245, 199, 107, .22);
+            font-size: 16px; color: var(--soft);
         }
 
-        .btn-glass {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            transition: all 0.3s ease;
+        .help b { color: var(--gold); }
+
+        .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+
+        .pill {
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+            font-size: 15px; font-weight: 600; color: var(--soft); text-decoration: none;
+            border: 1px solid var(--line); background: rgba(148, 163, 184, .06);
         }
 
-        .btn-glass:hover {
-            background: rgba(255, 255, 255, 0.3);
-            color: white;
+        .pill:hover { color: var(--text); background: rgba(148, 163, 184, .12); }
+
+        @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+        @media (max-width: 560px) {
+            body { font-size: 16px; }
+            .wrap { padding: 24px 14px 40px; }
+            .card { padding: 22px 18px; border-radius: 20px; }
+            .row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
-    <div class="error-page d-flex align-items-center justify-content-center">
-        <div class="error-container text-center p-4">
-            <h1 class="error-code mb-3">truyendocviet1.shop</h1>
-            <h2 class="display-6 error-message mb-5">Tên miền website hiện tại đang sử dụng
-                <strong>truyendocviet1.shop</strong>
-            </h2>
-            <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
-                <a href="https://truyendocviet1.shop" class="btn btn-glass px-4 py-2 bg-primary">Truy cập ngay
-                    truyendocviet1.shop</a>
-                <div class="d-flex flex-column flex-md-row gap-3">
-                    <a href="https://www.youtube.com/channel/UC9mAyMlw-HZko4x36RU125g"
-                        class="btn btn-glass px-4 py-2 bg-danger" target="_blank">Kênh Youtube</a>
-                    <a href="https://www.facebook.com/truyendocviet.pro" class="btn btn-glass px-4 py-2 bg-success"
-                        target="_blank">Facebook Page</a>
+    <div class="wrap">
+        <header class="brand">
+            <div class="logo" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H11v18H4.5A2.5 2.5 0 0 0 2 22.5z" />
+                    <path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H13v18h6.5a2.5 2.5 0 0 1 2.5 2.5z" />
+                </svg>
+            </div>
+            <div>
+                <div class="brand-name">Truyện Đọc Việt</div>
+                <div class="brand-sub">Nghe truyện audio · Đọc truyện chữ tiếng Việt</div>
+            </div>
+        </header>
+
+        <main class="card">
+            <span class="eyebrow">Tên miền đang hoạt động</span>
+            <h1>Website Truyện Đọc Việt hiện chạy tại</h1>
+            <div class="domain" id="domainText">truyendocviet4.website</div>
+            <p class="lead">Lưu lại trang này: khi tên miền đổi, nơi đây luôn ghi tên miền mới nhất.</p>
+
+            <div class="actions">
+                <a id="goBtn" class="btn btn-main" href="https://truyendocviet4.website/">Truy cập Truyện Đọc Việt</a>
+                <div class="row">
+                    <a class="btn btn-sub" href="https://apps.apple.com/vn/app/id6832843352" target="_blank" rel="noopener">App iPhone</a>
+                    <a id="apkBtn" class="btn btn-sub" href="https://truyendocviet4.website/tai-app.html">App Android</a>
                 </div>
             </div>
-        </div>
+
+            <div class="help">
+                <b>Mạng không vào được?</b> Thử chuyển sang 4G/5G hoặc mạng khác, hoặc dùng app Truyện Đọc Việt — app tự chuyển
+                sang tên miền vào được.
+            </div>
+        </main>
+
+        <nav class="links" aria-label="Kênh khác">
+            <a class="pill" href="https://www.youtube.com/channel/UC9mAyMlw-HZko4x36RU125g" target="_blank" rel="noopener">▶ Kênh YouTube</a>
+            <a class="pill" href="https://www.facebook.com/truyendocviet.pro" target="_blank" rel="noopener">Facebook</a>
+        </nav>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-        crossorigin="anonymous"></script>
+
+    <!--
+      Trang báo tên miền WEB đang dùng. Tên miền lấy từ /app.json (cùng kho, có chữ ký — dành cho app); app.json xếp tên miền APP đứng
+      đầu (§894: truyendocviet.app) ⇒ bỏ các tên trong APP_ONLY, lấy tên WEB đầu tiên còn lại. Chữ trong HTML là bản dự phòng khi không
+      chạy JavaScript. Không tự chuyển hướng (§893).
+    -->
+    <script>
+        (function () {
+            var APP_ONLY = ['truyendocviet.app'];
+            fetch('/app.json', { cache: 'no-store' })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (j) {
+                    var list = (j && Array.isArray(j.domains)) ? j.domains : [];
+                    for (var i = 0; i < list.length; i++) {
+                        var d = typeof list[i] === 'string' ? list[i].toLowerCase() : '';
+                        if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) || APP_ONLY.indexOf(d) !== -1) continue;
+                        document.getElementById('domainText').textContent = d;
+                        document.getElementById('goBtn').href = 'https://' + d + '/';
+                        document.getElementById('apkBtn').href = 'https://' + d + '/tai-app.html';
+                        return;
+                    }
+                })
+                .catch(function () { /* giữ chữ dự phòng */ });
+        })();
+    </script>
 </body>
 
 </html>
