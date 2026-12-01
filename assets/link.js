@@ -1,5 +1,5 @@
 /*
- * Truyện Đọc Việt — logic chung cho trang GitHub Pages (§893 · §894 · §895, 01/12/2026).
+ * Truyện Đọc Việt — logic chung cho trang GitHub Pages (§893 · §894 · §897, 01/12/2026).
  *
  *  - Trang tĩnh  link/<truyện>.html  (GitHub Action sinh mỗi đêm, mã 200): <body data-slug="…" data-prerendered="1">, nội dung truyện có sẵn.
  *    Script chỉ: đặt link nút theo tên miền WEB đang dùng, hỏi API xem truyện còn hiện không (ẩn ⇒ giấu nội dung — Quy ước #4).
@@ -60,10 +60,37 @@
             .catch(function () { return fetchInfo(domains, i + 1); });
     }
 
+    // [§913] Nút phụ: Nghe audio YouTube (trang video trên web) / Wiki truyện / Podcast. Trang tĩnh: data-path (đường dẫn trên site, script sinh
+    // trang ghi sẵn) ⇒ ghép tên miền web đang dùng. Trang 404 động: lấy link tuyệt đối từ API (data.links). Không có ⇒ nút ẩn.
+    var EXTRA = [['ytBtn', 'video'], ['wikiBtn', 'wiki'], ['podBtn', 'podcast']];
+    var safePath = function (p) { return typeof p === 'string' && p.charAt(0) === '/' && p.charAt(1) !== '/' && p.indexOf('\\') === -1; };
+    function refreshExtraBox() {
+        var any = false;
+        EXTRA.forEach(function (e) { var el = $(e[0]); if (el && !el.classList.contains('hidden')) any = true; });
+        show($('extraActions'), any);
+    }
+    function applyExtraPaths(domain) {
+        EXTRA.forEach(function (e) {
+            var el = $(e[0]); if (!el) return;
+            var p = el.getAttribute('data-path');
+            if (safePath(p)) { el.href = 'https://' + domain + p; show(el, true); }
+        });
+        refreshExtraBox();
+    }
+    function setExtras(links) {
+        if (!links) return;
+        EXTRA.forEach(function (e) {
+            var el = $(e[0]); var u = links[e[1]];
+            if (el && isHttps(u)) { el.href = u; show(el, true); }
+        });
+        refreshExtraBox();
+    }
+
     function setDomain(domain) {
         var home = $('homeBtn');
         if (home && !(slug && home.getAttribute('data-role') === 'book')) home.href = 'https://' + domain + '/';
         var t = $('domainText'); if (t) t.textContent = domain;
+        applyExtraPaths(domain);
     }
 
     // Nút: có tập ⇒ [Nghe tập này] [Xem truyện]; không ⇒ [Đọc truyện ngay] [Mở website]
@@ -124,6 +151,7 @@
         show($('loadingBox'), false);
         show($('siteBox'), true);
         show($('readBtn'), false);
+        EXTRA.forEach(function (e) { show($(e[0]), false); }); refreshExtraBox();
         setText('statusLine', 'Không tìm thấy truyện này trên website. Bạn có thể mở website để tìm truyện khác.');
         var a = $('actions'); if (a) a.classList.add('one');
         var home = $('homeBtn'); if (home) { home.removeAttribute('data-role'); home.textContent = 'Mở website Truyện Đọc Việt'; }
@@ -149,6 +177,7 @@
             setDomain(res.domain);
             fixCover(res.domain);
             setButtons(res.domain, data.url, isHttps(data.tapUrl) ? data.tapUrl : '');
+            setExtras(data.links);
             if (!prerendered) {
                 if (data.book && data.book.title) renderBook(data.book);
                 else show($('siteBox'), true);

@@ -1,4 +1,4 @@
-/* Truyện Đọc Việt — giao diện chung cho 404.html + trang tĩnh link/<truyện>.html (§894/§895). Sửa ở đây là đổi mọi trang. */
+/* Truyện Đọc Việt — giao diện chung cho 404.html + trang tĩnh link/<truyện>.html (§894/§897). Sửa ở đây là đổi mọi trang. */
 :root {
             --bg: #0b1120;
             --panel: #121a2e;
@@ -165,6 +165,13 @@
 
         .actions.one { grid-template-columns: 1fr; }
 
+        /* [§913] Hàng nút phụ: Nghe audio YouTube / Wiki truyện / Podcast */
+        .actions.extra { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+        .actions.extra .btn { min-height: 52px; font-size: 16px; padding: 12px 14px; }
+        .actions.extra .hidden { display: none; }
+        .btn-yt { color: #fff; background: rgba(239, 68, 68, .16); border: 1px solid rgba(248, 113, 113, .45); }
+        .btn-yt:hover { background: rgba(239, 68, 68, .26); }
+
         .note {
             margin: 22px 0 0;
             padding-top: 18px;
@@ -210,5 +217,6 @@
             .cover-box { flex-basis: auto; width: 180px; }
             .chips { justify-content: center; }
             .actions { grid-template-columns: 1fr; }
+            .actions.extra { grid-template-columns: 1fr; }
             .desc { text-align: left; }
         }
