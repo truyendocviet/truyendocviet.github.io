@@ -4,161 +4,180 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tên miền hoạt động hiện tại: truyendocviet1.shop</title>
-    <meta property="og:url" content="https://truyendocviet1.shop/" />
+    <title>Truyện Đọc Việt – nghe truyện audio và đọc truyện chữ tiếng Việt</title>
+    <meta name="description"
+        content="Truyện Đọc Việt – website nghe truyện audio và đọc truyện chữ tiếng Việt. Trang này giới thiệu truyện và dẫn tới trang đọc trên website chính thức của kênh.">
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Tên miền hoạt động hiện tại: truyendocviet1.shop" />
+    <meta property="og:site_name" content="Truyện Đọc Việt" />
+    <meta property="og:title" content="Truyện Đọc Việt – nghe truyện audio và đọc truyện chữ" />
     <meta property="og:description"
-        content="Truyện Đọc Việt – website nghe truyện audio và đọc truyện chữ miễn phí. Kho truyện phong phú: Tiên Hiệp, Kiếm Hiệp, Ngôn Tình, Xuyên Không, Hệ Thống, Kinh Dị. Cập nhật nhanh, không giới hạn." />
+        content="Website nghe truyện audio và đọc truyện chữ tiếng Việt: Tiên Hiệp, Kiếm Hiệp, Ngôn Tình, Xuyên Không, Hệ Thống, Kinh Dị." />
     <meta property="og:image" content="https://truyendocviet.github.io/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="Tên miền hoạt động hiện tại: truyendocviet1.shop" />
     <meta property="og:locale" content="vi_VN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://truyendocviet.github.io/og-image.jpg" />
-    <meta property="web:datatype" content="home" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
     <style>
-        .error-page {
-            min-height: 100vh;
-            background: linear-gradient(45deg, #0d6efd 0%, #0dcaf0 100%);
+        :root { color-scheme: light; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background: linear-gradient(160deg, #0d6efd 0%, #0dcaf0 100%); color: #1f2937;
+            display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px;
         }
-
-        .error-container {
-            max-width: 1000px;
+        .card {
+            width: 100%; max-width: 640px; background: #fff; border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .15); padding: 20px;
         }
-
-        .error-code {
-            font-weight: 900;
-            background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0.5));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: pulse 2s infinite;
+        .brand { font-size: 14px; font-weight: 700; color: #0d6efd; letter-spacing: .02em; margin: 0 0 12px; }
+        .book { display: flex; gap: 16px; align-items: flex-start; }
+        .cover { width: 110px; min-width: 110px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; background: #e5e7eb; }
+        h1 { font-size: 22px; line-height: 1.3; margin: 0 0 8px; }
+        .meta { font-size: 14px; color: #4b5563; margin: 2px 0; }
+        .desc { font-size: 15px; line-height: 1.6; color: #374151; margin: 14px 0 0; }
+        .note { font-size: 14px; color: #4b5563; margin: 14px 0 0; }
+        .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+        .btn {
+            display: block; text-align: center; text-decoration: none; font-weight: 600; font-size: 16px;
+            padding: 13px 16px; border-radius: 10px; min-height: 48px;
         }
-
-        .error-message {
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.05);
-            }
-
-            100% {
-                transform: scale(1);
-            }
-        }
-
-        .btn-glass {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            transition: all 0.3s ease;
-        }
-
-        .btn-glass:hover {
-            background: rgba(255, 255, 255, 0.3);
-            color: white;
-        }
+        .btn-main { background: #0d6efd; color: #fff; }
+        .btn-sub { background: #eef2ff; color: #1e40af; }
+        .links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 18px; font-size: 14px; }
+        .links a { color: #1e40af; }
+        .hidden { display: none; }
+        @media (min-width: 560px) { .actions { flex-direction: row; } .actions .btn { flex: 1; } .cover { width: 140px; min-width: 140px; } }
     </style>
 </head>
 
 <body>
-    <div class="error-page d-flex align-items-center justify-content-center">
-        <div class="error-container text-center p-4">
-            <h1 class="error-code mb-3">truyendocviet1.shop</h1>
-            <h2 class="display-6 error-message mb-3">Tên miền website hiện tại đang sử dụng
-                <strong>truyendocviet1.shop</strong>
-            </h2>
+    <main class="card">
+        <p class="brand">TRUYỆN ĐỌC VIỆT</p>
 
-            <!-- Dòng trạng thái redirect (ẩn mặc định) -->
-            <div id="redirectStatus" class="text-white-50 mb-4" style="display:none;"></div>
-
-            <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
-                <a href="https://truyendocviet1.shop" class="btn btn-glass px-4 py-2 bg-primary">Truy cập ngay
-                    truyendocviet1.shop</a>
-                <div class="d-flex flex-column flex-md-row gap-3">
-                    <a href="https://www.youtube.com/channel/UC9mAyMlw-HZko4x36RU125g"
-                        class="btn btn-glass px-4 py-2 bg-danger" target="_blank">Kênh Youtube</a>
-                    <a href="https://www.facebook.com/truyendocviet.pro" class="btn btn-glass px-4 py-2 bg-success"
-                        target="_blank">Facebook Page</a>
+        <!-- Khối truyện: hiện khi tìm được thông tin truyện (đường /link/<truyện>.html) -->
+        <section id="bookBox" class="hidden">
+            <div class="book">
+                <img id="bookCover" class="cover hidden" alt="" loading="lazy" referrerpolicy="no-referrer">
+                <div>
+                    <h1 id="bookTitle"></h1>
+                    <p id="bookAuthors" class="meta hidden"></p>
+                    <p id="bookChapters" class="meta hidden"></p>
+                    <p id="bookStatus" class="meta hidden"></p>
                 </div>
             </div>
+            <p id="bookDesc" class="desc hidden"></p>
+        </section>
+
+        <!-- Khối chung: trang chủ / không tìm được truyện / trình duyệt không chạy JavaScript -->
+        <section id="siteBox">
+            <h1>Nghe truyện audio và đọc truyện chữ tiếng Việt</h1>
+            <p class="desc">Đây là trang giới thiệu của kênh <strong>Truyện Đọc Việt</strong>. Bản chữ của các truyện trong
+                video được đăng trên website chính thức của kênh, đọc miễn phí, không cần cài đặt gì.</p>
+        </section>
+
+        <p id="statusLine" class="note hidden" role="status"></p>
+
+        <div class="actions">
+            <a id="readBtn" class="btn btn-main hidden" href="#">Đọc truyện này</a>
+            <a id="homeBtn" class="btn btn-sub" href="https://truyendocviet1.shop/">Mở website Truyện Đọc Việt</a>
         </div>
-    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-        crossorigin="anonymous"></script>
+        <p class="note">Website chính: <strong id="domainText">truyendocviet1.shop</strong>. Bấm nút để mở; trang này
+            không tự chuyển bạn đi đâu.</p>
 
-    <!-- Redirect logic -->
+        <div class="links">
+            <a href="https://www.youtube.com/channel/UC9mAyMlw-HZko4x36RU125g" target="_blank" rel="noopener">Kênh YouTube</a>
+            <a href="https://www.facebook.com/truyendocviet.pro" target="_blank" rel="noopener">Facebook</a>
+        </div>
+    </main>
+
+    <!--
+      Trang này phục vụ mọi đường không có file trên GitHub Pages, chủ yếu /link/<truyện>.html (link trong mô tả video YouTube).
+      01/12/2026: BỎ tự chuyển hướng (YouTube gỡ video vì link dẫn tới trang tự chuyển sang tên miền khác) — giờ chỉ hiện thông tin
+      truyện + nút để người xem TỰ bấm. Tên miền lấy từ /app.json (cùng kho) nên đổi tên miền không phải sửa file này.
+      Không dùng innerHTML với dữ liệu API; không dùng RegExp lookbehind.
+    -->
     <script>
-        (async function () {
-            // Chỉ xử lý các URL dạng:
-            // /doc-truyen/abc.html
-            // /doc-truyen/abc
-            const path = window.location.pathname;
-            const m = path.match(/^\/link\/([^\/?#]+?)(?:\.html)?$/);
-            console.log('Checking path for redirect:', path, m);
+        (function () {
+            var FALLBACK = ['truyendocviet1.shop'];
+            var $ = function (id) { return document.getElementById(id); };
+            var show = function (el, on) { if (el) el.classList.toggle('hidden', !on); };
+            var setText = function (id, text) { var el = $(id); if (!el) return; el.textContent = text || ''; show(el, !!text); };
+            var isHttps = function (u) { return typeof u === 'string' && u.indexOf('https://') === 0; };
 
-            if (!m) return; // không phải doc-truyen => hiển thị trang như index bình thường
-
-            const slug = decodeURIComponent(m[1]);
-            const statusEl = document.getElementById('redirectStatus');
-            if (statusEl) {
-                statusEl.style.display = 'block';
-                statusEl.textContent = `Đang tìm link thật cho "${slug}"...`;
+            function setDomain(domain) {
+                $('homeBtn').href = 'https://' + domain + '/';
+                $('domainText').textContent = domain;
             }
 
-            // try {
-
-            // } catch (e) {
-            //     if (statusEl) {
-            //         statusEl.textContent = `Không tìm thấy link thật cho "${slug}".`;
-            //     }
-            // }
-
-            // TODO: đổi endpoint này theo API của bạn trên trang chính
-            // Ví dụ mong muốn trả JSON: { "url": "https://truyendocviet1.shop/doc-truyen/abc-that.html" }
-            const apiUrl = `https://truyendocviet1.shop/api/v1/link?slug=${encodeURIComponent(slug)}`;
-
-            const res = await fetch(apiUrl, { mode: 'cors', cache: 'no-store' });
-            if (!res.ok) throw new Error('API status ' + res.status);
-
-            const ct = (res.headers.get('content-type') || '').toLowerCase();
-            let data;
-            if (ct.includes('application/json')) {
-
-                const serverDataInfo = await res.json();
-                console.log('serverDataInfo:', serverDataInfo);
-                console.log('serverDataInfo.url:', serverDataInfo.url);
-
-                if (serverDataInfo && serverDataInfo.url && serverDataInfo.url.length > 0) {
-                    data = { url: serverDataInfo.url };
-                }
-                else {
-                    throw new Error('Link not found for slug: ' + slug);
-                }
-            } else {
-                const txt = (await res.text()).trim();
-                data = { url: txt };
+            function getDomains() {
+                return fetch('/app.json', { cache: 'no-store' })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (j) {
+                        var list = (j && Array.isArray(j.domains)) ? j.domains.filter(function (d) {
+                            return typeof d === 'string' && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(d);
+                        }) : [];
+                        return list.length ? list : FALLBACK;
+                    })
+                    .catch(function () { return FALLBACK; });
             }
 
-            console.log('data to redirect:', data);
+            function fetchInfo(domains, slug, i) {
+                if (i >= domains.length) return Promise.resolve(null);
+                var api = 'https://' + domains[i] + '/api/v1/link?info=1&slug=' + encodeURIComponent(slug);
+                return fetch(api, { mode: 'cors', cache: 'no-store' })
+                    .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
+                    .then(function (data) { return { data: data, domain: domains[i] }; })
+                    .catch(function () { return fetchInfo(domains, slug, i + 1); });
+            }
 
-            if (!data || !data.url) throw new Error('Missing url');
+            var m = window.location.pathname.match(/^\/link\/([^\/?#]+?)(?:\.html)?$/);
 
-            if (statusEl) statusEl.textContent = 'Đang chuyển hướng...';
+            getDomains().then(function (domains) {
+                setDomain(domains[0]);
+                if (!m) return;
 
-            window.location.replace(data.url);
+                var slug = '';
+                try { slug = decodeURIComponent(m[1]); } catch (e) { slug = m[1]; }
+                setText('statusLine', 'Đang tải thông tin truyện…');
+
+                fetchInfo(domains, slug, 0).then(function (res) {
+                    setText('statusLine', '');
+                    var data = res && res.data;
+                    if (!data || !data.found || !isHttps(data.url)) {
+                        setText('statusLine', 'Không tìm thấy truyện này. Bạn có thể mở website để tìm truyện.');
+                        return;
+                    }
+                    setDomain(res.domain);
+                    var read = $('readBtn');
+                    read.href = data.url;
+                    show(read, true);
+
+                    var b = data.book;
+                    if (b && b.title) {
+                        document.title = b.title + ' – Truyện Đọc Việt';
+                        setText('bookTitle', b.title);
+                        setText('bookAuthors', b.authors && b.authors.length ? 'Tác giả: ' + b.authors.join(', ') : '');
+                        setText('bookChapters', b.chapters ? 'Số chương: ' + b.chapters : '');
+                        setText('bookStatus', b.status ? 'Tình trạng: ' + b.status : '');
+                        setText('bookDesc', b.description || '');
+                        if (isHttps(b.cover)) {
+                            var img = $('bookCover');
+                            img.src = b.cover;
+                            img.alt = 'Ảnh bìa ' + b.title;
+                            img.onerror = function () { show(img, false); };
+                            show(img, true);
+                        }
+                        show($('bookBox'), true);
+                        show($('siteBox'), false);
+                        read.textContent = 'Đọc truyện trên ' + res.domain;
+                    } else {
+                        // API cũ (chưa trả thông tin truyện): vẫn có nút đọc, không tự chuyển.
+                        read.textContent = 'Đọc truyện này trên ' + res.domain;
+                    }
+                });
+            });
         })();
     </script>
 </body>
