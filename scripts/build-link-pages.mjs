@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// build-link-pages.mjs — sinh trang tĩnh link/<truyện>.html cho kho truyendocviet.github.io (§895, 01/12/2026).
+// build-link-pages.mjs — sinh trang tĩnh link/<truyện>.html cho kho truyendocviet.github.io (§897, 01/12/2026).
 //
 // Vì sao: link trong mô tả YouTube trỏ github.io/link/<truyện>.html. Trước đây không có file ⇒ GitHub trả MÃ 404 kèm 404.html
 // (YouTube từng gỡ video vì "link tới trang lừa"). Có file thật ⇒ mã 200, tiêu đề / mô tả / ảnh bìa riêng từng truyện.
@@ -42,6 +42,24 @@ const LOGO = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke
  * Dựng trang. book = null ⇒ 404.html (động: script tự lấy truyện theo đường dẫn). book = { slug, title, authors[], chapters, status, description, cover } ⇒ trang tĩnh.
  * domain = tên miền WEB lúc sinh (chỉ để làm link dự phòng khi trình duyệt không chạy JavaScript).
  */
+// [§913] Nút phụ: catalog trả đường dẫn trên site (video / wiki / podcast) — chỉ nhận "/…" (không "//", không "\\"). Trang 404 (book = null):
+// nút ẩn sẵn, link.js bật theo API. ⛔ href ghép tên miền lúc sinh chỉ là dự phòng khi trình duyệt không chạy JS.
+function extraButtons(book, domain) {
+    const ok = p => typeof p === 'string' && p.length <= 600 && p.charAt(0) === '/' && p.charAt(1) !== '/' && !p.includes('\\');
+    const one = (id, cls, key, label) => {
+        const p = book && ok(book[key]) ? book[key] : '';
+        return p
+            ? `<a id="${id}" class="btn btn-sub${cls}" data-path="${esc(p)}" href="https://${esc(domain)}${esc(p)}">${label}</a>`
+            : `<a id="${id}" class="btn btn-sub${cls} hidden" href="#">${label}</a>`;
+    };
+    const any = book && (ok(book.video) || ok(book.wiki) || ok(book.podcast));
+    return `<div class="actions extra${any ? '' : ' hidden'}" id="extraActions">
+                ${one('ytBtn', ' btn-yt', 'video', '▶ Nghe audio YouTube')}
+                ${one('wikiBtn', '', 'wiki', '📖 Wiki truyện')}
+                ${one('podBtn', '', 'podcast', '🎧 Podcast')}
+            </div>`;
+}
+
 export function renderPage(book, domain) {
     const pre = !!book;
     const title = pre ? `${book.title} – Truyện Đọc Việt` : 'Truyện Đọc Việt – nghe truyện audio và đọc truyện chữ tiếng Việt';
@@ -136,6 +154,8 @@ export function renderPage(book, domain) {
                 <a id="homeBtn" class="btn btn-sub" href="https://${esc(domain)}/">Mở website Truyện Đọc Việt</a>
             </div>
 
+            ${extraButtons(book, domain)}
+
             <p class="note">Website chính: <b id="domainText">${esc(domain)}</b>. Trang này chỉ giới thiệu — bấm nút để
                 mở, trang không tự chuyển bạn đi đâu.</p>
         </main>
@@ -147,7 +167,7 @@ export function renderPage(book, domain) {
             <a class="pill" href="${GH}/">Tên miền mới nhất</a>
         </nav>
     </div>
-    <!-- Sinh bởi scripts/build-link-pages.mjs (§895). Sửa giao diện: assets/link.css; sửa logic: assets/link.js. ⛔ Không tự chuyển hướng. -->
+    <!-- Sinh bởi scripts/build-link-pages.mjs (§897). Sửa giao diện: assets/link.css; sửa logic: assets/link.js. ⛔ Không tự chuyển hướng. -->
     <script src="/assets/link.js" defer></script>
 </body>
 </html>
