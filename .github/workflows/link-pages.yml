@@ -1,0 +1,42 @@
+# Sinh trang tĩnh link/<truyện>.html (mã 200) cho link trong mô tả YouTube — §895 (01/12/2026).
+# Nguồn: https://<tên miền WEB trong app.json>/api/v1/link/catalog (chỉ truyện công khai). Truyện ẩn / gỡ ⇒ trang bị xoá ở lần chạy kế.
+# Chạy tay: tab Actions → "Link pages" → Run workflow.
+name: Link pages
+
+on:
+  schedule:
+    - cron: '17 19 * * *'   # 02:17 giờ Việt Nam
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: link-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sinh trang
+        run: node scripts/build-link-pages.mjs
+
+      - name: Commit nếu có thay đổi
+        run: |
+          git config user.name "truyendocviet-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A link
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi."
+          else
+            git commit -m "Link pages: cập nhật $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
