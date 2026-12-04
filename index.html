@@ -121,6 +121,8 @@
         }
 
         .help b { color: var(--gold); }
+        .help a { color: var(--gold); text-decoration: underline; }
+        .help + .help { margin-top: 14px; }
 
         .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
 
@@ -176,6 +178,12 @@
                 <b>Mạng không vào được?</b> Thử chuyển sang 4G/5G hoặc mạng khác, hoặc dùng app Truyện Đọc Việt — app tự chuyển
                 sang tên miền vào được.
             </div>
+
+            <!-- [§951] Liên hệ hỗ trợ ghi ngay tại trang này (trang là "Support URL" của app trên App Store). -->
+            <div class="help" id="support">
+                <b>Cần hỗ trợ?</b> Gửi thư tới <a href="mailto:truyendocviet@gmail.com">truyendocviet@gmail.com</a>
+                hoặc mở <a id="contactLink" href="https://truyendocviet4.website/lien-he.html">trang Liên hệ</a> trên website.
+            </div>
         </main>
 
         <nav class="links" aria-label="Kênh khác">
@@ -187,12 +195,12 @@
     <!--
       Trang báo tên miền WEB đang dùng. Tên miền lấy từ /app.json (cùng kho, có chữ ký — dành cho app); app.json xếp tên miền APP đứng
       đầu (§894: truyendocviet.app) ⇒ bỏ các tên trong APP_ONLY, lấy tên WEB đầu tiên còn lại. Chữ trong HTML là bản dự phòng khi không
-      chạy JavaScript. Không tự chuyển hướng (§893). ?p=<đường dẫn> ⇒ nút mở đúng trang đó (§895).
+      chạy JavaScript. Không tự chuyển hướng (§893). ?p=<đường dẫn> ⇒ nút mở đúng trang đó (§897).
     -->
     <script>
         (function () {
             var APP_ONLY = ['truyendocviet.app'];
-            // [§895] ?p=<đường dẫn trên site> (link chương / game trong mô tả YouTube) ⇒ nút chính mở đúng đường dẫn đó trên tên miền đang dùng.
+            // [§897] ?p=<đường dẫn trên site> (link chương / game trong mô tả YouTube) ⇒ nút chính mở đúng đường dẫn đó trên tên miền đang dùng.
             var p = '';
             try { p = new URLSearchParams(window.location.search).get('p') || ''; } catch (e) { p = ''; }
             if (!(p.length > 1 && p.length <= 300 && p.charAt(0) === '/' && p.charAt(1) !== '/' && p.indexOf('\\') === -1)) p = '';
@@ -204,6 +212,7 @@
                 document.getElementById('domainText').textContent = d;
                 document.getElementById('goBtn').href = 'https://' + d + (p || '/');
                 document.getElementById('apkBtn').href = 'https://' + d + '/tai-app.html';
+                document.getElementById('contactLink').href = 'https://' + d + '/lien-he.html';
             }
             if (p) apply('truyendocviet4.website');
             fetch('/app.json', { cache: 'no-store' })
